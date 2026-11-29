@@ -38,6 +38,68 @@ Note: the TSPLIB server's TLS certificate had expired when checked (9 November 2
 
 ---
 
+## Problem 1: Bees Algorithm (TSP and continuous functions)
+
+The basic Bees Algorithm of Pham et al. (2006), as presented in Lecture 6 ("Clever Algorithms"): ns scouts, nb best sites, ne elite sites, nre/nrb recruited bees, the fittest bee retained per site, and ns − nb fresh random scouts each cycle. One shared implementation (`bees.py`) is used for both parts; only the solution representation, the neighbourhood move and the objective change.
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `tsp.py` | TSPLIB loading and validation, rounded EUC_2D distances, tour length, tour validation, swap and reversal moves |
+| `functions.py` | Sphere, Rosenbrock, Rastrigin and Ackley (SFU definitions) with bounds |
+| `bees.py` | The Bees Algorithm with an evaluation counter and best-so-far log |
+| `validate.py` | Header checks, distance check against the published optimal tours, move tests, function checks |
+| `run_tsp.py` | Part A experiments (raw results and convergence logs) |
+| `analyse_tsp.py` | Part A summary table, convergence plots and route plot |
+| `run_continuous.py` | Part B experiments |
+
+### Commands (run from the repository root)
+
+```bash
+python problem1/validate.py
+python problem1/run_tsp.py --instance berlin52      # one instance (both neighbourhoods, 10 seeds)
+python problem1/run_tsp.py                          # all 120 TSP runs (about 1-2 minutes)
+python problem1/analyse_tsp.py
+python problem1/run_continuous.py                   # all 80 continuous runs
+```
+
+### Part A settings (the same for both neighbourhoods)
+
+| Setting | Value |
+|---|---|
+| Budget | 30,000 evaluations per run (initial scouts, recruited bees and fresh scouts all counted, rejected ones included); the final cycle may be incomplete |
+| Seeds | 0–9, the same for swap and reversal |
+| ns (scout bees) | 20 |
+| nb (best sites) | 4 |
+| ne (elite sites) | 1 |
+| nre (bees per elite site) | 50 |
+| nrb (bees per other best site) | 20 |
+| Evaluations per cycle | ne·nre + (nb − ne)·nrb + (ns − nb) = 50 + 60 + 16 = 126 (about 238 cycles) |
+| Site abandonment / shrinking | Not used (basic BA of Pham et al. 2006); a TSP neighbour is one move, so there is no patch size to shrink |
+| Initial scouts / fresh scouts | Uniformly shuffled permutations with city 1 fixed first |
+| Neighbourhood | One random move per recruited bee: swap two positions, or reverse the segment between two positions (positions 2..n, so city 1 stays first) |
+| Retained solution | The fittest bee of each site (the scout is replaced only if a recruit is strictly shorter) |
+| Distances | TSPLIB EUC_2D: d = floor(√((a_i−a_j)² + (b_i−b_j)²) + 0.5), each leg rounded, return leg included |
+
+The settings were chosen by comparing six candidates (including the lecture's example ns = 100, nb = 10, ne = 2, nre = 40, nrb = 20) on berlin52 and ch150 with separate tuning seeds 100–102, never the experiment seeds. Fewer scouts and more bees on the elite site performed best within the 30,000-evaluation budget.
+
+`problem1/data/opt_tours/` holds TSPLIB's published optimal tours (copied from the GitHub mirror https://github.com/pdrozdowski/TSPLib.Net). They are used **only** in `validate.py` to check that the distance code reproduces the published optimal lengths, never to initialise or guide the BA.
+
+### Part A outputs
+
+| File | Contents |
+|---|---|
+| `results/tsp/runs.csv` | Per run: seed, initial best, final length, gap %, runtime, evaluations, final tour (city ids from 1) |
+| `results/tsp/convergence/<instance>.csv` | Best-so-far length every 100 evaluations, per neighbourhood and seed |
+| `results/tsp/summary.csv`, `summary.md` | Summary table |
+| `figures/tsp_convergence_berlin52.*`, `tsp_convergence_ch150.*` | Convergence plots with the optimum marked |
+| `figures/tsp_route_berlin52.*` | Shortest berlin52 tour found over all runs |
+
+Gap (%) = 100 · (L_BA − L*) / L*, with L* the optimal length from the brief.
+
+---
+
 ## Problem 2: Portfolio optimisation with Evolution Strategies
 
 Minimise portfolio variance V(w) = wᵀΣw subject to wᵢ ≥ 0, Σwᵢ = 1 and R(w) = rᵀw ≥ R_min, using three ES variants on the 15 test cases (5 OR-Library datasets × 3 return targets).
