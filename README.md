@@ -52,7 +52,8 @@ The basic Bees Algorithm of Pham et al. (2006), as presented in Lecture 6 ("Clev
 | `validate.py` | Header checks, distance check against the published optimal tours, move tests, function checks |
 | `run_tsp.py` | Part A experiments (raw results and convergence logs) |
 | `analyse_tsp.py` | Part A summary table, convergence plots and route plot |
-| `run_continuous.py` | Part B experiments |
+| `run_continuous.py` | Part B experiments (raw results and convergence logs) |
+| `analyse_continuous.py` | Part B summary table, Rastrigin convergence plot and D = 30 boxplots |
 
 ### Commands (run from the repository root)
 
@@ -61,7 +62,8 @@ python problem1/validate.py
 python problem1/run_tsp.py --instance berlin52      # one instance (both neighbourhoods, 10 seeds)
 python problem1/run_tsp.py                          # all 120 TSP runs (about 1-2 minutes)
 python problem1/analyse_tsp.py
-python problem1/run_continuous.py                   # all 80 continuous runs
+python problem1/run_continuous.py                   # all 80 continuous runs (under a minute)
+python problem1/analyse_continuous.py
 ```
 
 ### Part A settings (the same for both neighbourhoods)
@@ -97,6 +99,27 @@ The settings were chosen by comparing six candidates (including the lecture's ex
 | `figures/tsp_route_berlin52.*` | Shortest berlin52 tour found over all runs |
 
 Gap (%) = 100 · (L_BA − L*) / L*, with L* the optimal length from the brief.
+
+### Part B settings
+
+| Setting | Value |
+|---|---|
+| Functions and bounds | Sphere [−5.12, 5.12], Rosenbrock [−5, 10], Rastrigin [−5.12, 5.12], Ackley [−32.768, 32.768] (a = 20, b = 0.2, c = 2π) |
+| Dimensions | D = 10 and D = 30 |
+| Budget and seeds | 30,000 evaluations per run, seeds 0–9 |
+| BA settings | The same as Part A: ns = 20, nb = 4, ne = 1, nre = 50, nrb = 20 (126 evaluations per cycle). Compared with four alternatives, including the lecture's example (100, 10, 2, 40, 20), on tuning seeds 100–102; best mean rank over the 8 cases |
+| Scouts | Uniform random vector within the bounds |
+| Neighbourhood | Per coordinate, an independent uniform change in [−10 %, +10 %] of (upper − lower), then clipped to the bounds; no shrinking (fixed by the brief) |
+
+### Part B outputs
+
+| File | Contents |
+|---|---|
+| `results/continuous/runs.csv` | Per run: seed, initial best, final value, runtime, evaluations, final vector |
+| `results/continuous/convergence/<function>_D<dim>.csv` | Best-so-far value every 100 evaluations, per seed |
+| `results/continuous/summary.csv`, `summary.md` | Summary table (function, D, best, mean, std, mean runtime) |
+| `figures/cont_convergence_rastrigin_D10.*` | Rastrigin D = 10 convergence (log-scale y axis) |
+| `figures/cont_boxplots_D30.*` | Four boxplot panels of final values at D = 30 |
 
 ---
 

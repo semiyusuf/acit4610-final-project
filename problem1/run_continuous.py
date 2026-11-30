@@ -1,4 +1,4 @@
-"""Problem 1, Part B: Bees Algorithm on the four continuous functions.  ** YOUR PART **
+"""Problem 1, Part B: Bees Algorithm on the four continuous functions.
 
 Goal: 4 functions x D in {10, 30} x 10 seeds = 80 runs, 30,000 evaluations each.
 
@@ -8,7 +8,7 @@ Everything you need already exists:
                      (the SAME code that solved the TSP; only the three functions change)
     run_tsp.py    -> a complete example of a runner to copy from
 
-Fill in the three TODOs below, then run:
+Run:
     python problem1/run_continuous.py                       (all 80 runs)
     python problem1/run_continuous.py --function rastrigin --dim 10   (one case)
 """
@@ -23,8 +23,9 @@ from functions import FUNCTIONS
 
 SEEDS = list(range(10))
 DIMS = [10, 30]
-# TODO 3 (after TODO 1 and 2 work): choose your BA settings for Part B and justify them
-# in the README. Starting point: the TSP settings. Try 2-3 alternatives on seeds 100-102.
+# Same settings as Part A. Compared with four alternatives (including the lecture's example
+# ns=100, nb=10, ne=2, nre=40, nrb=20) on tuning seeds 100-102, they had the best mean rank
+# over the 8 function/dimension cases; see README.
 CONT_SETTINGS = BASettings(ns=20, nb=4, ne=1, nre=50, nrb=20)
 RESULTS = Path(__file__).resolve().parent / "results" / "continuous"
 
@@ -32,9 +33,7 @@ RESULTS = Path(__file__).resolve().parent / "results" / "continuous"
 def make_random_solution(lo, hi, dim):
     """Brief: 'Initialize scouts uniformly within the bounds.'"""
     def random_solution(rng):
-        # TODO 1: return a vector of `dim` values drawn uniformly from [lo, hi].
-        # Hint: rng.uniform(...) with size=dim
-        raise NotImplementedError
+        return rng.uniform(lo, hi, size=dim)
     return random_solution
 
 
@@ -43,10 +42,9 @@ def make_neighbour(lo, hi):
     -10% and +10% of its allowed range (upper bound minus lower bound). Add the change
     and clip the result to the bounds.'"""
     def neighbour(x, rng):
-        # TODO 2: (a) the range is hi - lo
-        #         (b) draw one change per coordinate, uniformly in [-0.1 * range, +0.1 * range]
-        #         (c) add it to x and clip to [lo, hi] with np.clip
-        raise NotImplementedError
+        step = 0.1 * (hi - lo)                                  # 10 % of the allowed range
+        change = rng.uniform(-step, step, size=len(x))          # independent per coordinate
+        return np.clip(x + change, lo, hi)                      # stay inside the bounds
     return neighbour
 
 
@@ -83,9 +81,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# Still to do after the runs (see the study PDF, "Your part"):
-#   * analyse_continuous.py: summary table (function, D, best, mean, std, mean runtime),
-#     Rastrigin D=10 convergence plot (log scale on the y axis: say so in the label),
-#     and one figure with 4 boxplot panels for the functions at D=30.
-#   Copy the structure of analyse_tsp.py.
