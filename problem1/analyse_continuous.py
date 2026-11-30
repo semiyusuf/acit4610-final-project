@@ -1,12 +1,3 @@
-"""Problem 1, Part B: summary table, Rastrigin convergence plot and D=30 boxplots.
-
-Run after run_continuous.py:   python problem1/analyse_continuous.py
-
-Outputs:
-    results/continuous/summary.csv, summary.md
-    figures/cont_convergence_rastrigin_D10.png/.pdf   mean best-so-far over 10 runs (log-scale y axis)
-    figures/cont_boxplots_D30.png/.pdf                four panels, final values at D = 30
-"""
 from pathlib import Path
 
 import matplotlib

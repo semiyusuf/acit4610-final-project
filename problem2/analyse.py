@@ -1,13 +1,4 @@
-"""Build the Problem 2 summary tables and the convergence plot from the raw results.
-
-Run after run_experiments.py:   python problem2/analyse.py
-
-Outputs:
-    results/summary.csv             15 cases x 3 variants: the required statistics
-    results/summary.md              the same table, formatted for the report
-    results/comparison.csv          mean variance per case, one column per variant
-    results/diagnostics.csv         step sizes, success rate, comma-selection set-backs
-    figures/convergence_port5_alpha050.png  (and .pdf)
+"""
 """
 from pathlib import Path
 

@@ -1,17 +1,3 @@
-"""The three Evolution Strategy variants for portfolio optimisation.
-
-All variants share:
-  * the same repair (repair.py), applied to every candidate before it is scored;
-  * an Evaluator that counts every objective evaluation (initialisation and
-    rejected children included), stops at the budget, and keeps the archive:
-    the best feasible allocation seen so far;
-  * the same 30,000-evaluation budget.
-
-Variant 1: (1+1)-ES with the 1/5th success rule.
-Variants 2 and 3: (mu+lambda)-ES and (mu,lambda)-ES with intermediate weight
-recombination, geometric step-size recombination and self-adaptive
-per-coordinate step sizes.
-"""
 import time
 
 import numpy as np

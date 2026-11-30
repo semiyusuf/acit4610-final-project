@@ -1,13 +1,3 @@
-"""Problem 1, Part A: summary table, convergence plots and route plot.
-
-Run after run_tsp.py:   python problem1/analyse_tsp.py
-
-Outputs:
-    results/tsp/summary.csv, summary.md       instance, cities, optimum, best/mean/std length, mean gap, mean runtime
-    figures/tsp_convergence_berlin52.png/.pdf  mean best-so-far over 10 runs, both neighbourhoods, optimum marked
-    figures/tsp_convergence_ch150.png/.pdf
-    figures/tsp_route_berlin52.png/.pdf        shortest valid berlin52 tour over all runs
-"""
 from pathlib import Path
 
 import matplotlib

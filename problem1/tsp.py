@@ -1,10 +1,3 @@
-"""TSPLIB loading, distances, tour length and tour validation (Problem 1, Part A).
-
-Representation (Lecture 1, "How does a GA solve the TSP?"): the path
-representation, a permutation of city identifiers. City 1 is fixed as the
-first city; the return leg to city 1 is part of the length but is not stored
-as a second entry in the permutation.
-"""
 from pathlib import Path
 
 import numpy as np

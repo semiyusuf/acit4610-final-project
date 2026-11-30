@@ -1,15 +1,3 @@
-"""Problem 1, Part A: run the Bees Algorithm on the six TSPLIB instances.
-
-Full experiment set (6 instances x 2 neighbourhoods x 10 seeds = 120 runs):
-    python problem1/run_tsp.py
-
-One instance only, for example:
-    python problem1/run_tsp.py --instance berlin52
-
-Outputs (in problem1/results/tsp/):
-    runs.csv                    one row per run: initial best, final length, gap, runtime, evaluations, tour
-    convergence/<instance>.csv  best-so-far tour length every 100 evaluations, per neighbourhood and seed
-"""
 import argparse
 from pathlib import Path
 

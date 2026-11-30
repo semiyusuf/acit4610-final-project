@@ -1,16 +1,3 @@
-"""Run the Problem 2 experiments and save raw results.
-
-Full experiment set (15 cases x 3 variants x 10 seeds = 450 runs):
-    python problem2/run_experiments.py
-
-One test case only, for example:
-    python problem2/run_experiments.py --case port1_alpha050
-
-Outputs (in problem2/results/):
-    runs.csv                   one row per run: variance, return, runtime, feasibility, ...
-    best_weights.jsonl         the best feasible allocation of every run
-    convergence/<case>.csv     archive-best variance every 100 evaluations, per variant and seed
-"""
 import argparse
 import json
 from pathlib import Path

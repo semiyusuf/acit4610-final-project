@@ -1,12 +1,3 @@
-"""Constraint handling: repair any vector z into a feasible portfolio w.
-
-Step 1 (simplex projection): q_i = max(z_i - theta, 0), with theta chosen so
-        that sum(q) = 1. This is the Euclidean projection onto the probability
-        simplex (sort-based algorithm, Duchi et al. 2008).
-Step 2 (return repair): if R(q) < R_min, move towards the best single asset j:
-        beta = (R_min - R(q)) / (r_max - R(q)),  w = (1 - beta) q + beta e_j,
-        which gives R(w) = R_min exactly.
-"""
 import numpy as np
 
 TOL = 1e-8

@@ -1,8 +1,5 @@
-"""Checks for Part A: data loading, targets and repair.
+#checks for part a
 
-Run from the repository root:   python problem2/validate.py
-Writes problem2/results/targets.csv (the 15 test cases and their targets).
-"""
 from pathlib import Path
 
 import numpy as np

@@ -1,11 +1,3 @@
-"""Return targets and the 15 test cases.
-
-For each dataset:
-    u_i     = 1/n                  (equal allocation)
-    R_eq    = r^T u
-    r_max   = max_i r_i
-    R_min(alpha) = (1 - alpha) * R_eq + alpha * r_max,  alpha in {0.25, 0.50, 0.75}
-"""
 from dataclasses import dataclass
 
 import numpy as np

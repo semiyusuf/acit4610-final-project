@@ -1,12 +1,4 @@
-"""Load the OR-Library portfolio files and build the covariance matrix.
 
-File format (https://people.brunel.ac.uk/~mastjjb/jeb/orlib/portinfo.html):
-    line 1          : number of assets n
-    next n lines    : mean return r_i and standard deviation s_i of asset i
-    remaining lines : i  j  C_ij   (asset indices start at 1)
-
-The covariance matrix is Sigma_ij = s_i * s_j * C_ij.
-"""
 from pathlib import Path
 
 import numpy as np

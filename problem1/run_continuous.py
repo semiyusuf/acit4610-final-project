@@ -1,17 +1,3 @@
-"""Problem 1, Part B: Bees Algorithm on the four continuous functions.
-
-Goal: 4 functions x D in {10, 30} x 10 seeds = 80 runs, 30,000 evaluations each.
-
-Everything you need already exists:
-    functions.py  -> FUNCTIONS[name] = (function, lower bound, upper bound, minimiser value)
-    bees.py       -> bees_algorithm(random_solution, neighbour, objective, settings, rng)
-                     (the SAME code that solved the TSP; only the three functions change)
-    run_tsp.py    -> a complete example of a runner to copy from
-
-Run:
-    python problem1/run_continuous.py                       (all 80 runs)
-    python problem1/run_continuous.py --function rastrigin --dim 10   (one case)
-"""
 import argparse
 from pathlib import Path
 

@@ -1,7 +1,3 @@
-"""Checks for Problem 1: TSPLIB loading, distances, moves and the four functions.
-
-Run from the repository root:   python problem1/validate.py
-"""
 import numpy as np
 
 from functions import FUNCTIONS, ackley, rastrigin, rosenbrock, sphere

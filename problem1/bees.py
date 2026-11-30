@@ -1,26 +1,3 @@
-"""The Bees Algorithm (Pham et al. 2006), shared by Part A (TSP) and Part B.
-
-Follows the basic BA from Lecture 6 ("Clever Algorithms"), slides
-"Flowchart of the Basic BA" and "Pseudocode: Standard BA":
-
-  1. Initialise ns scout bees at random and evaluate them.
-  2. Repeat until the evaluation budget is used:
-     a. Rank the sites; select the nb best sites; the top ne are elite sites.
-     b. Recruitment (waggle dance): nre followers for each elite site,
-        nrb (<= nre) followers for each of the other nb - ne best sites.
-     c. Local search: each follower is one neighbourhood move from its site.
-        The fittest bee of each site (scout or follower) is retained.
-     d. Global search: the remaining ns - nb bees become fresh random scouts.
-     e. New population = nb retained sites + (ns - nb) fresh scouts.
-
-The problem-specific parts (random solution, neighbourhood move, objective)
-are passed in, so the same code runs the swap TSP, the reversal TSP and the
-continuous functions. We minimise, so "fitter" means a lower objective value.
-
-Optional (stlim): site abandonment from the "Standard BA" in the lecture,
-marked "Not in Original BA Version". It is off by default (stlim=None), so
-the default is the basic BA of Pham et al. (2006) required by the brief.
-"""
 import time
 from dataclasses import asdict, dataclass
 

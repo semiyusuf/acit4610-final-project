@@ -1,7 +1,3 @@
-"""Benchmark functions for Problem 1, Part B (Surjanovic & Bingham, SFU library).
-
-All four are unshifted and noiseless, with global minimum f = 0.
-"""
 import numpy as np
 
 
